@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>BCD Diver — Ocean Adventure</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #000d1a;
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+    }
+    #game-container {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #game-container canvas { display: block; touch-action: none; }
+    #controls {
+      display: flex;
+      height: 76px;
+      flex-shrink: 0;
+      align-self: center;
+      gap: 8px;
+      padding: 6px 8px;
+      padding-bottom: max(6px, env(safe-area-inset-bottom));
+      background: #000d1a;
+    }
+    .ctrl-btn {
+      flex: 1;
+      border: none;
+      border-radius: 12px;
+      font-family: 'Arial Black', Arial, sans-serif;
+      font-size: 20px;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      touch-action: none;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #btn-inflate {
+      background: rgba(0, 85, 51, 0.92);
+      border: 2px solid #00ff88;
+    }
+    #btn-deflate {
+      background: rgba(136, 34, 0, 0.92);
+      border: 2px solid #ff6600;
+    }
+    #btn-inflate:active  { background: rgba(0, 130, 75, 0.97); }
+    #btn-deflate:active  { background: rgba(190, 55, 0, 0.97); }
+  </style>
+  <script type="module" crossorigin src="./assets/index-BEZXN5PG.js"></script>
+</head>
+<body>
+  <div id="game-container"></div>
+  <div id="controls">
+    <button id="btn-inflate" class="ctrl-btn">▲  INFLATE</button>
+    <button id="btn-deflate" class="ctrl-btn">▼  DEFLATE</button>
+  </div>
+  <script>
+    (function () {
+      const ctrl = document.getElementById('controls');
+      function syncWidth() {
+        const canvas = document.querySelector('#game-container canvas');
+        if (canvas) ctrl.style.width = canvas.offsetWidth + 'px';
+      }
+      new MutationObserver(function () {
+        const canvas = document.querySelector('#game-container canvas');
+        if (canvas) {
+          syncWidth();
+          new ResizeObserver(syncWidth).observe(canvas);
+        }
+      }).observe(document.getElementById('game-container'), { childList: true, subtree: true });
+      window.addEventListener('resize', syncWidth);
+    })();
+  </script>
+</body>
+</html>
